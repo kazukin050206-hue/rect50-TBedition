@@ -1,0 +1,14 @@
+
+if SHIELD_RECT50_TB_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "rect50_tb"
+
+endif
+
+if SHIELD_RECT50_TB_LEFT || SHIELD_RECT50_TB_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

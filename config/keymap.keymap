@@ -1,0 +1,127 @@
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/pointing.h>
+
+/ {
+    macros {
+        m_pass: m_pass {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp LS(F) &kp I &kp AT &kp N &kp A &kp T &kp S &kp U &kp M &kp E &kp LS(N3)>;
+        };
+
+        m_id: m_id {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&kp N0 &kp N7 &kp N2 &kp N0 &kp N7 &kp N5>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+
+        // Y (6) + U (7) で左クリック
+        combo_j_k_lclk {
+            timeout-ms = <50>;
+            key-positions = <6 7>;
+            bindings = <&mkp LCLK>;
+        };
+
+        // U (7) + I (8) で右クリック
+        combo_k_l_rclk {
+            timeout-ms = <50>;
+            key-positions = <7 8>;
+            bindings = <&mkp RCLK>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+	layer_0 {
+            bindings = <
+                /* 左手 上段 (6) */
+                &kp ESC    &kp Q      &kp W      &kp E      &kp R      &kp T
+                /* 右手 上段 (6) */
+                &kp Y      &kp U      &kp I      &kp O      &kp P      &kp BSPC
+
+                /* 左手 2段目 (6) */
+                &kp TAB    &kp A      &kp S      &kp D      &kp F      &kp G
+                /* 右手 2段目 (6) */
+                &kp H      &kp J      &kp K      &kp L      &kp EQUAL  &kp RET
+
+                /* 左手 3段目 (6) */
+                &kp LSHFT  &kp Z      &kp X      &kp C      &kp V      &kp B
+                /* 右手 3段目 (6) */
+                &kp N      &kp M      &kp LBRC   &kp RBRC   &kp SQT    &kp RET
+
+                /* 左手 最下段 (7) */
+                &kp LCTRL  &kp LGUI   &kp LALT   &kp BSLH   &none      &kp SPACE  &kp LANG2
+                /* 右手 最下段 (7) */
+                &kp LANG1  &kp SPACE  &none      &kp COMMA  &kp DOT    &kp MINUS  &kp SLASH
+            >;
+        };
+
+	layer_1 {
+            bindings = <
+                /* 左手 上段 (6) */
+                &trans     &trans     &trans     &trans     &trans     &trans
+                /* 右手 上段 (6) */
+                &kp KP_NUM &kp KP_SLASH &kp KP_MULTIPLY &kp KP_MINUS &kp KP_PLUS &trans
+
+                /* 左手 2段目 (6) */
+                &trans     &kp A      &kp C      &kp V      &trans     &trans
+                /* 右手 2段目 (6) */
+                &kp KP_N7  &kp UP     &kp PG_UP  &trans     &trans
+
+                /* 左手 3段目 (6) */
+                &kp LSHFT  &trans     &trans     &trans     &trans     &trans
+                /* 右手 3段目 (6) */
+                &kp LEFT   &kp KP_N5  &kp RIGHT  &trans     &kp SEMI   &kp GRAVE
+
+                /* 左手 最下段 (7) */
+                &kp LCTRL  &trans     &trans     &trans     &trans     &trans     &trans
+                /* 右手 最下段 (7) */
+                &kp INS    &kp END    &kp DOWN   &kp PG_DN  &trans     &trans
+            >;
+        };
+
+        layer_2 {
+            bindings = <
+                /* 左手 上段 (6): 左Shift+1〜6 */
+                &kp LS(N1) &kp LS(N2) &kp LS(N3) &kp LS(N4) &kp LS(N5) &kp LS(N6)
+                /* 右手 上段 (6): 左Shift+7〜0, PrSc, Del */
+                &kp LS(N7) &kp LS(N8) &kp LS(N9) &kp LS(N0) &kp PSCRN  &kp DEL
+
+                /* 左手 2段目 (6): F1〜F6 */
+                &kp F1     &kp F2     &kp F3     &kp F4     &kp F5     &kp F6
+                /* 右手 2段目 (6): F7〜F12 */
+                &kp F7     &kp F8     &kp F9     &kp F10    &kp F11    &kp F12
+
+                /* 左手 3段目 (6): Shft, 空欄×5 */
+                &kp LSHFT  &trans     &trans     &trans     &trans     &trans
+                /* 右手 3段目 (6): 空欄×2, Home, End, PgUp, PgDn */
+                &trans     &trans     &kp HOME   &kp END    &kp PG_UP  &kp PG_DN
+
+                /* 左手 最下段 (7): Ctrl, 空欄, Alt, 空欄×4 */
+                &kp LCTRL  &trans     &kp LALT   &trans     &trans     &trans     &trans
+                /* 右手 最下段 (7): 空欄×3, ←, ↑, ↓, → */
+                &trans     &trans     &trans     &kp LEFT   &kp UP     &kp DOWN   &kp RIGHT
+            >;
+        };
+
+        layer_3 {
+            bindings =<
+                &none &none &none &none &none &none &none &none &none &none &none &none
+				&none &none &none &none &none &none &none &none &none &none &none &none
+				&none &none &none &none &none &none &none &none &none &none &none &none
+				&none &none &none &none &none &none &none &none &none &none &none &none &none &none
+            >;
+        };
+    };
+};

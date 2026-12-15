@@ -1,0 +1,4 @@
+config SHIELD_RECT50_TB_LEFT
+    def_bool $(shields_list_contains,rect50_tb_left)
+config SHIELD_RECT50_TB_RIGHT
+    def_bool $(shields_list_contains,rect50_tb_right)
